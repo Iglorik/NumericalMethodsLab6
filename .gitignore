@@ -69,3 +69,6 @@ Testing/
 
 # Experiment data
 /data/
+
+# Editor settings
+/.vscode/
