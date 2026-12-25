@@ -105,10 +105,42 @@ def plot_sor():
     plt.close(fig)
 
 
+def plot_cgm():
+    plot_q_convergence("cgm", "сопряжённых градиентов (CGM)", [1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50, 70, 100])
+
+
+def plot_pcgm():
+    plot_q_convergence(
+        "pcgm",
+        "сопряжённых градиентов с предобусловливателем Якоби (PCGM)",
+        [1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50, 70, 100],
+    )
+
+
+def plot_pgmres_jacobi():
+    plot_q_convergence(
+        "pgmres_left_precond_without_spd",
+        "PGMRES с предобусловливателем Якоби",
+        [1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50, 70, 100],
+    )
+
+
+def plot_pgmres_gauss_seidel():
+    plot_q_convergence(
+        "pgmres_gauss_seidel_without_spd",
+        "PGMRES с предобусловливателем Гаусса–Зейделя",
+        [1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50, 70, 100],
+    )
+
+
 def main():
     plot_jacobi()
     plot_sor()
     plot_gauss_seidel()
+    plot_cgm()
+    plot_pcgm()
+    plot_pgmres_jacobi()
+    plot_pgmres_gauss_seidel()
 
 
 if __name__ == "__main__":
