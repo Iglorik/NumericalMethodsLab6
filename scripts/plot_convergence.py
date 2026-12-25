@@ -133,6 +133,47 @@ def plot_pgmres_gauss_seidel():
     )
 
 
+def plot_method_comparison():
+    methods = [
+        ("gmres_without_spd", "GMRES на исходной системе", "-"),
+        ("gmres_with_spd", "GMRES на нормальных уравнениях", "--"),
+        ("pgmres_left_precond_without_spd", "PGMRES с Якоби", "--"),
+        ("pgmres_gauss_seidel_without_spd", "PGMRES с Гауссом–Зейделем", ":"),
+        ("cgm", "CGM", "-"),
+        ("pcgm", "PCGM с Якоби", "-."),
+        ("jacobi", "Метод Якоби", "-"),
+    ]
+
+    fig, ax = plt.subplots(figsize=(11, 6))
+    for name, label, linestyle in methods:
+        path = DATA_DIR / f"{name}.txt"
+        if not path.is_file():
+            raise SystemExit(f"Нет файла {path}.")
+
+        q, iterations, converged = np.loadtxt(path, skiprows=1, ndmin=2, unpack=True)
+        valid_q = np.isfinite(q) & (q > 0)
+        order = np.argsort(q[valid_q])
+        iterations = np.where(converged == 1, iterations, np.nan)
+        ax.semilogx(
+            q[valid_q][order], iterations[valid_q][order], label=label, linestyle=linestyle,
+        )
+
+    ax.set_xlabel("Коэффициент диагонального преобладания q")
+    ax.set_ylabel("Количество итераций n")
+    ax.set_title("Сравнение сходимости итерационных методов")
+    ax.xaxis.set_major_locator(FixedLocator([1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50, 70, 100]))
+    ax.xaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
+    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10)))
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.grid(True, which="both", linestyle="--", alpha=0.5)
+    ax.legend(loc="upper right")
+
+    FIGURES_DIR.mkdir(exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "method_convergence_comparison.png", dpi=150)
+    plt.close(fig)
+
+
 def main():
     plot_jacobi()
     plot_sor()
@@ -141,6 +182,7 @@ def main():
     plot_pcgm()
     plot_pgmres_jacobi()
     plot_pgmres_gauss_seidel()
+    plot_method_comparison()
 
 
 if __name__ == "__main__":
