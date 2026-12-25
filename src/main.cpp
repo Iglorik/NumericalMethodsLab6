@@ -12,6 +12,9 @@ int main() {
     int N = 850;
     int l = 12;
     double tol = 1e-6;
+    iterative_solver::SolverParams params;
+    params.tol = tol;
+
     const std::filesystem::path data_dir = LAB6_DATA_DIR;
 
     std::vector<double> q{1.1, 2, 10};
@@ -67,7 +70,7 @@ int main() {
 //Analyze convergency Jacobi
 
     experiments::ExperimentResult exp_res_jacobi = experiments::AnalyzeConvergenceJacobi(
-        100, N, l, -1, 1
+        100, N, l, -1, 1, params
     );
 
     std::filesystem::create_directories(data_dir);
@@ -76,7 +79,7 @@ int main() {
 //Analyze convergency SOR
 
     experiments::ExperimentResultSOR exp_res_sor = experiments::AnalyzeConvergenceSOR(
-        N, l, -1, 1
+        N, l, -1, 1, params
     );
     std::filesystem::create_directories(data_dir);
     WriteExperimentResultsToFile(data_dir / "sor.txt", exp_res_sor);
@@ -84,11 +87,70 @@ int main() {
 //Analyze convergency GaussSeidel
 
     experiments::ExperimentResult exp_res_gauss_seidel = experiments::AnalyzeConvergenceGaussSeidel(
-        N, l, -1, 1
+        N, l, -1, 1, params
     );
 
     std::filesystem::create_directories(data_dir);
     WriteExperimentResultsToFile(data_dir / "gauss_seidel.txt", exp_res_gauss_seidel);
+
+//Analyze convergency CGM
+
+    experiments::ExperimentResult exp_res_cgm = experiments::AnalyzeConvergenceCGM(
+        100, N, l, -1, 1, params
+    );
+
+    std::filesystem::create_directories(data_dir);
+    WriteExperimentResultsToFile(data_dir / "cgm.txt", exp_res_cgm);
+
+//Analyze convergency PCGM
+
+    experiments::ExperimentResult exp_res_pcgm = experiments::AnalyzeConvergencePCGM(
+        100, N, l, -1, 1, params, iterative_solver::Preconditioner::Jacobi
+    );
+
+    std::filesystem::create_directories(data_dir);
+    WriteExperimentResultsToFile(data_dir / "pcgm.txt", exp_res_pcgm);
+
+//Analyze convergency GMRES without SPD
+
+    experiments::ExperimentResult exp_res_gmres_without_spd = experiments::AnalyzeConvergenceGMRESwithoutSPD(
+        100, N, l, -1, 1, params
+    );
+
+    std::filesystem::create_directories(data_dir);
+    WriteExperimentResultsToFile(data_dir / "gmres_without_spd.txt", exp_res_gmres_without_spd);
+
+//Analyze convergency PGMRES with left Jacobi without SPD
+
+    experiments::ExperimentResult exp_res_pgmres_without_spd = experiments::AnalyzeConvergencePGMRESwithoutSPD(
+        100, N, l, -1, 1, params, iterative_solver::Preconditioner::Jacobi
+    );
+
+    std::filesystem::create_directories(data_dir);
+    WriteExperimentResultsToFile(data_dir / "pgmres_left_precond_without_spd.txt", exp_res_pgmres_without_spd);
+
+//Analyze convergency PGMRES with Gauss-Seidel preconditioner without SPD
+
+    experiments::ExperimentResult exp_res_pgmres_gauss_seidel_without_spd =
+        experiments::AnalyzeConvergencePGMRESwithoutSPD(
+            100, N, l, -1, 1, params, iterative_solver::Preconditioner::GaussSeidel
+        );
+
+    std::filesystem::create_directories(data_dir);
+    WriteExperimentResultsToFile(
+        data_dir / "pgmres_gauss_seidel_without_spd.txt", exp_res_pgmres_gauss_seidel_without_spd
+    );
+
+
+//Analyze convergency GMRES with SPD
+
+    experiments::ExperimentResult exp_res_gmres_with_spd = experiments::AnalyzeConvergenceGMRESwithSPD(
+        100, N, l, -1, 1, params
+    );
+
+    std::filesystem::create_directories(data_dir);
+    WriteExperimentResultsToFile(data_dir / "gmres_with_spd.txt", exp_res_gmres_with_spd);
+
 
     return 0;
 }

@@ -7,7 +7,17 @@ namespace iterative_solver {
 enum class Method {
     Jacobi,
     SOR,
-    GaussSeidel
+    GaussSeidel,
+    CGM,
+    PCGM,
+    GMRES,
+    PGMRES
+};
+
+enum class Preconditioner {
+    Identity,
+    Jacobi,
+    GaussSeidel,
 };
 
 struct SolverParams {
@@ -19,7 +29,7 @@ struct SolverParams {
 struct SolverResult {
     Eigen::VectorXd solution;
     int iterations;
-    double residual_norm;
+    double error_norm;
     bool converged;
 };
 
@@ -29,7 +39,8 @@ SolverResult Solve(
     const Eigen::VectorXd& x0,
     const Eigen::VectorXd& x_exact,
     Method method,
-    const SolverParams& params = {}
+    const SolverParams& params = {},
+    Preconditioner preconditioner = Preconditioner::Identity
 );
 
 }

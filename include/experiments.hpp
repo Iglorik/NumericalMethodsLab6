@@ -43,4 +43,33 @@ ExperimentResult AnalyzeConvergenceGaussSeidel(
     const iterative_solver::SolverParams& params = {}
 );
 
+ExperimentResult AnalyzeConvergencePCGM(
+    int num_equations, int N, int l, double a, double b,
+    const iterative_solver::SolverParams& params = {},
+    iterative_solver::Preconditioner preconditioner
+        = iterative_solver::Preconditioner::Identity
+);
+
+ExperimentResult AnalyzeConvergenceCGM(
+    int num_equations, int N, int l, double a, double b,
+    const iterative_solver::SolverParams& params = {}
+);
+
+ExperimentResult AnalyzeConvergenceGMRESwithoutSPD(
+    int num_equations, int N, int l, double a, double b,
+    const iterative_solver::SolverParams& params
+);
+
+ExperimentResult AnalyzeConvergencePGMRESwithoutSPD(
+    int num_equations, int N, int l, double a, double b,
+    const iterative_solver::SolverParams& params,
+    iterative_solver::Preconditioner preconditioner
+        = iterative_solver::Preconditioner::Identity
+);
+
+ExperimentResult AnalyzeConvergenceGMRESwithSPD(
+    int num_equations, int N, int l, double a, double b,
+    const iterative_solver::SolverParams& params
+);
+
 }
